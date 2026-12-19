@@ -16,12 +16,9 @@ The live site is the hand-built single page (`index.html`, `style.css`, `main.js
 - —
 
 ## Next step
-1. The owner creates a remote repository and pushes.
-2. The architecture review pass before implementation, as `TASK.md` describes.
+1. The architecture review pass before implementation, as `TASK.md` describes.
 
 ## Open questions
-- The repository has no remote.
-- `TASK.md` asks to confirm `git init` before CI setup. The repository exists now; the remote is still missing.
 - Other open questions are in `TASK.md`, section "Open questions for the owner".
 
 ## Checks not run

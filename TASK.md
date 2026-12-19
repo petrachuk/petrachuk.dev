@@ -102,15 +102,15 @@ collection schema — don't assume, verify.
    Ubuntu/nginx host as `petrachuk.com` (see `../DESIGN-SYSTEM.md` §7
    "Hosting"), but this is its own repo with its own workflow and its own
    nginx docroot, and delivery of `dist/` to that docroot is a separate
-   infrastructure decision, not designed here. Confirm this repo also needs
-   `git init` (it currently has no `.git`) before setting up CI.
+   infrastructure decision, not designed here. The repository and its remote
+   exist (see Open questions).
 
 ---
 
 ## Open questions for the owner (not blocking design/build start)
 
-- Repo needs `git init` and a remote — currently untracked. Confirm before
-  setting up GitHub Actions.
+- Resolved 2026-12-19: the repository exists, with the remote
+  `petrachuk/petrachuk.dev` (default branch `master`).
 - Nginx docroot path for petrachuk.dev on the home server, and how `dist/`
   should be delivered there (see `../DESIGN-SYSTEM.md` §7 "Hosting" — this
   is undecided, not defaulted to a specific mechanism).
