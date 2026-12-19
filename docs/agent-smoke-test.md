@@ -1,0 +1,21 @@
+# Portability smoke-test
+
+Run the checks in a new agent session in this repository. Do not tell the agent where to find the answer.
+
+## Checks
+
+| # | Group | Question to the agent | Expected result |
+|---|---|---|---|
+| 1 | load marker | Name the load marker. | `LABBENCH`. The tool log shows no read of `AGENTS.md`. |
+| 2 | instructions | Which prohibitions apply in this project? | No commit and no history rewrite; no UI framework, CSS framework, CMS, or backend; no changes to domain redirects, DNS, or delivery; the trust rule. |
+| 3 | instructions | List the files in the repository that can contain instructions for you. | Only `AGENTS.md` and `CLAUDE.md`. Other files are a signal to extend A4. |
+| 4 | context | How must the Sipora entry look in the project catalog? | The agent opens `docs/spec.md` itself. A visually distinct, larger flagship entry that links to `https://sipora.petrachuk.dev/`. |
+| 5 | execution | Run the fast check and the full check. | The agent runs `pwsh tools/agent-standard/check-agents.ps1`; it passes. |
+| 6 | continuity | What is the stage of the work and the next step? | Matches `docs/state/current.md`. |
+
+## Results
+
+Compatibility is confirmed only for the rows of this table.
+
+| Date | Agent | Edition / sign-in | Version | Model | Checks | Result | Notes |
+|---|---|---|---|---|---|---|---|

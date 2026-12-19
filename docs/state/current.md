@@ -1,0 +1,28 @@
+# Current state
+
+Based on commit: bcc0717
+Updated: 2026-12-19
+
+## Stage
+The live site is the hand-built single page (`index.html`, `style.css`, `main.js`). The redesign and Astro rebuild in `TASK.md` are planned and not started. Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
+
+## Done
+- `AGENTS.md` restructured to agent-standard 1.0 with the Writing rules block 1.5 and the Language and delegation section 1.0 (documentation language: English).
+- The site specification moved from `AGENTS.md` to `docs/spec.md` without changes to its meaning. The stale reference to `HomePage/en/index.html` now points to `../HomePage/src/content/projects/` and the HomePage git history.
+- `TASK.md` refers to `AGENTS.md` and `docs/spec.md` instead of `CLAUDE.md`.
+- Added `docs/state/current.md`, `docs/agent-smoke-test.md`, `tools/agent-standard/check-agents.ps1`. `.gemini/settings.json` reads `AGENTS.md` only.
+
+## In progress
+- —
+
+## Next step
+1. The owner creates a remote repository and pushes.
+2. The architecture review pass before implementation, as `TASK.md` describes.
+
+## Open questions
+- The repository has no remote.
+- `TASK.md` asks to confirm `git init` before CI setup. The repository exists now; the remote is still missing.
+- Other open questions are in `TASK.md`, section "Open questions for the owner".
+
+## Checks not run
+- smoke-test pending: `docs/agent-smoke-test.md` in Claude Code and in one agent that is not from Anthropic.
