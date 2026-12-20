@@ -7,6 +7,7 @@ Updated: 2026-12-19
 The live site is the hand-built single page (`index.html`, `style.css`, `main.js`). The redesign and Astro rebuild in `TASK.md` are planned and not started. Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
 
 ## Done
+- 2026-12-20, rule changes approved by the owner: agents commit accepted changes after the full check and push only on request; each created or changed page must be SEO-optimized (`../DESIGN-SYSTEM.md` §8). smoke-test check 2 is pending again.
 - `AGENTS.md` restructured to agent-standard 1.0 with the Writing rules block 1.5 and the Language and delegation section 1.0 (documentation language: English).
 - The site specification moved from `AGENTS.md` to `docs/spec.md` without changes to its meaning. The stale reference to `HomePage/en/index.html` now points to `../HomePage/src/content/projects/` and the HomePage git history.
 - `TASK.md` refers to `AGENTS.md` and `docs/spec.md` instead of `CLAUDE.md`.
