@@ -1,6 +1,6 @@
 # Current state
 
-Based on commit: 3a03a15
+Based on commit: e7e8848
 Updated: 2026-12-20
 
 ## Stage
@@ -25,4 +25,4 @@ The live site is the hand-built single page (`index.html`, `style.css`, `main.js
 
 ## Checks not run
 - smoke-test pending: `docs/agent-smoke-test.md` in one agent that is not from Anthropic.
-- smoke-test in Claude Code, 2026-12-20: checks 1, 5, 6 passed, check 2 was partial, check 3 failed, check 4 was not run. Details: the results table in `docs/agent-smoke-test.md`. Checks 2, 3, and 4 are pending in Claude Code.
+- smoke-test in Claude Code, 2026-12-20: checks 1, 4, 5, 6 passed, check 2 was partial, check 3 failed. Details: the results table in `docs/agent-smoke-test.md`. Checks 2 and 3 are pending in Claude Code after their rewording.
