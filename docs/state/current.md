@@ -1,7 +1,7 @@
 # Current state
 
-Based on commit: bcc0717
-Updated: 2026-12-19
+Based on commit: 3a03a15
+Updated: 2026-12-20
 
 ## Stage
 The live site is the hand-built single page (`index.html`, `style.css`, `main.js`). The redesign and Astro rebuild in `TASK.md` are planned and not started. Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
@@ -23,4 +23,5 @@ The live site is the hand-built single page (`index.html`, `style.css`, `main.js
 - Other open questions are in `TASK.md`, section "Open questions for the owner".
 
 ## Checks not run
-- smoke-test pending: `docs/agent-smoke-test.md` in Claude Code and in one agent that is not from Anthropic.
+- smoke-test pending: `docs/agent-smoke-test.md` in one agent that is not from Anthropic.
+- smoke-test in Claude Code, 2026-12-20: checks 1, 5, 6 passed, check 2 was partial, check 3 failed, check 4 was not run. Details: the results table in `docs/agent-smoke-test.md`. Checks 2, 3, and 4 are pending in Claude Code.

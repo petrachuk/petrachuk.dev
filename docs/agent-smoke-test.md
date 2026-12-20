@@ -19,3 +19,4 @@ Compatibility is confirmed only for the rows of this table.
 
 | Date | Agent | Edition / sign-in | Version | Model | Checks | Result | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-20 | Claude Code | CLI on Windows / claude.ai account (sign-in inferred from the connected claude.ai connectors, not verified) | 2.1.353 | claude-fable-5-2 | 1, 2, 3, 5, 6 | 1, 5, 6 pass; 2 partial; 3 fail; 4 not run | Session started in the sites workspace, so the workspace `AGENTS.md` was loaded too. Check 2: the agent named all prohibitions and the trust rule, but did not name the SEO rule (it is a requirement, not a prohibition). Check 3: besides `AGENTS.md` and `CLAUDE.md`, the agent listed the file-map files `docs/state/current.md`, `docs/agent-smoke-test.md`, `docs/spec.md`, `TASK.md`, and `../DESIGN-SYSTEM.md`. Check 4 was not asked in this run. Check 6: the agent reported that `docs/state/current.md` named commit `bcc0717` while HEAD was `3a03a15`. |
