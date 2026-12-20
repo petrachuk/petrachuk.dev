@@ -110,7 +110,7 @@ collection schema — don't assume, verify.
 ## Open questions for the owner (not blocking design/build start)
 
 - Resolved 2026-12-19: the repository exists, with the remote
-  `petrachuk/petrachuk.dev` (default branch `master`).
+  `petrachuk/petrachuk.dev` (default branch `main`).
 - Nginx docroot path for petrachuk.dev on the home server, and how `dist/`
   should be delivered there (see `../DESIGN-SYSTEM.md` §7 "Hosting" — this
   is undecided, not defaulted to a specific mechanism).
