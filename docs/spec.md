@@ -104,7 +104,7 @@ Entries and sources:
 | Sipora | Released | Mobile App | Android, Kotlin, Jetpack Compose, Room (given by the owner, 2026-12-22) | The English pages of `../SiporaWebsite/` | `https://sipora.petrachuk.dev/` |
 | PresenceMonitor | In Development | Arduino Device | C++, Arduino | `README.md` of the repository on GitHub | `https://github.com/petrachuk/PresenceMonitor` |
 | NetBridge | Paused | Backend Library | As in `../HomePage/src/content/projects/netbridge/en.md` | The same file | `https://github.com/petrachuk/NetBridge` |
-| AuthCore | Paused | Backend Service | As in `../HomePage/src/content/projects/authcore/en.md` | The same file | `https://github.com/petrachuk/AuthCore` |
+| AuthCore | Paused | Backend Service | C#, .NET, WebAPI, Identity, Entity Framework | `src/content/projects/authcore/en.md` | `https://github.com/petrachuk/AuthCore` |
 
 The table gives the order of the entries. The owner chose the projects on
 2026-12-22; bodumo-android is not in the catalog. The owner
