@@ -6,7 +6,7 @@ This document is the product and page specification of petrachuk.dev. It describ
 
 petrachuk.dev
 
-Developer "lab" site for Alex Petrachuk — a catalog of side projects and
+Developer "lab" site for Alexei Petrachuk — a catalog of side projects and
 engineering experiments, and the hand-off point from `petrachuk.com` for
 anyone who wants to go deeper technically. Currently a small hand-built
 single page (`index.html`, `style.css`, `main.js`); this is a full redesign
@@ -31,7 +31,7 @@ English-only audience for v1.
 
 Primary jobs the site must do:
 
-1. Give a fast, scannable index of everything Alex has built and open-sourced.
+1. Give a fast, scannable index of everything Alexei has built and open-sourced.
 2. Give Sipora — the flagship product — a visible, distinct highlight that
    drives through to `sipora.petrachuk.dev`.
 3. Link back to `petrachuk.com` for anyone who wants the resume/career view,
@@ -42,6 +42,9 @@ Primary jobs the site must do:
 Same as `petrachuk.com` — see `../DESIGN-SYSTEM.md` §7:
 
 - Astro, static output
+- Astro built-in i18n: `locales: ['en']`, `defaultLocale: 'en'`,
+  `prefixDefaultLocale: false`. English is at `/`. A later Russian version is
+  added at `/ru/`. No `hreflang` while there is one locale.
 - TypeScript, strict mode
 - Tailwind CSS v4, configured CSS-first via `@theme` in CSS — no legacy
   `tailwind.config.js/ts`
@@ -50,6 +53,8 @@ Same as `petrachuk.com` — see `../DESIGN-SYSTEM.md` §7:
 - Prettier + `prettier-plugin-astro`
 - `astro-icon`
 - `@astrojs/sitemap`
+- Own `.nvmrc` in the repository root, with the same Node.js version as
+  `../HomePage/.nvmrc`: CI cannot read a file of another repository
 - GitHub Actions for build (CI only — the deployment boundary is in
   `AGENTS.md`, section "Conventions")
 
@@ -64,14 +69,24 @@ Practices/SEO — same bar as `petrachuk.com`.
 
 ### `/` (Home)
 
-Single-page layout, sections in nav order:
+Single-page layout: a top header, then full-width sections. No sidebar and no
+scroll-spy. Keep the anchors `#projects` and `#about`. Sections in order:
+
+#### Header
+
+- Wordmark "petrachuk.dev", nav: Projects, About, petrachuk.com.
+- The nav must be reachable on mobile.
+
+---
 
 #### Hero
 
-- Site identity ("petrachuk.dev" wordmark/logo), short tagline (current copy:
-  "Build. Ship. Iterate." — keep or refine, same spirit).
+- One `h1` that names the topic of the page (projects by Alexei Petrachuk).
+  The slogan "Build. Ship. Iterate." stays next to it as a tagline, not as the
+  `h1`.
 - Primary CTA: jump to Projects.
-- Secondary CTA/link: "Visit petrachuk.com" (personal site).
+- Secondary CTA/link: "Visit petrachuk.com" (personal site). All links to
+  the personal site go to `https://petrachuk.com/en/`, not to the language stub.
 
 ---
 
@@ -79,19 +94,33 @@ Single-page layout, sections in nav order:
 
 Full catalog, data-driven (content collection entry per project), each with:
 
-- Name, one-paragraph description, tech tag pills, external link (GitHub or
-  live URL).
-- Migrate current entries: **AuthCore**, **NetBridge** (see
-  `../HomePage/src/content/projects/` for the existing descriptions/tags to
-  reuse; the legacy `en/index.html` is in the HomePage git history, commit
-  `3dbb304` — the
-  personal site currently duplicates this content; after this redesign,
-  `petrachuk.com` shows only 2–3 curated highlights and links here for the
-  rest, so this catalog becomes the canonical, fuller version).
+- Name, status, type, one-paragraph description, tech tag pills, external link
+  (GitHub or live URL) if the project has one.
+- Status and type are plain text. Statuses have no colours of their own.
+- No placeholder card ("More projects coming" is removed).
+
+Entries and sources:
+
+| Project | Status | Type | Tags | Description source | Link |
+|---|---|---|---|---|---|
+| Sipora | Released | Mobile App | Android, Kotlin, Jetpack Compose, Room (given by the owner, 2026-12-22) | The English pages of `../SiporaWebsite/` | `https://sipora.petrachuk.dev/` |
+| NetBridge | Open: owner | Backend Library | As in `../HomePage/src/content/projects/netbridge/en.md` | The same file | `https://github.com/petrachuk/NetBridge` |
+
+AuthCore, PresenceMonitor, and bodumo-android: the owner has not decided yet
+(`TASK.md`, "Open questions for the owner"). If AuthCore is included, its source
+is `../HomePage/src/content/projects/authcore/en.md`.
+
+- The text about Sipora follows the English content rules of
+  `../SiporaWebsite/docs/spec.md`: no medical, safety, legal compliance, or
+  precision claims. Do not reuse the old card text "responsible drinking
+  companion".
+- `petrachuk.com` shows only 2–3 curated highlights and links here for the
+  rest. This catalog is the canonical, fuller version.
 - **Sipora gets a visually distinct, larger "flagship" treatment** — not just
   another card in the grid. Card/section image or icon should nod to
   Sipora's own product visual identity (see `../DESIGN-SYSTEM.md` §6) without
-  copying its palette outright. Links to `https://sipora.petrachuk.dev/`.
+  copying its palette outright: Sipora colours appear only inside its icon or
+  screenshot, not in the tokens of this site. Links to `https://sipora.petrachuk.dev/`.
 
 ---
 
@@ -106,19 +135,30 @@ keep or tighten).
 #### Footer
 
 - Links: `petrachuk.com`, GitHub, contact (email).
+- Copyright line with the name "Alexei Petrachuk".
 - Colophon optional.
 
 ## SEO requirements
 
+- Names: the author is "Alexei Petrachuk", and the site name (`og:site_name`,
+  `WebSite`) is "petrachuk.dev". "Alex Petrachuk" and "Petrachuk Labs" are not
+  used.
 - Meta title/description, Open Graph, Twitter Card tags (current
   `index.html` already has a reasonable baseline — carry forward and refine,
-  don't regress). Use one static OG image; no dynamic per-page OG
-  generation.
-- `canonical` tag.
-- JSON-LD: add a `WebSite` (and optionally `SoftwareApplication` per project,
-  or at minimum for Sipora) schema — none exists currently.
-- `sitemap.xml` via `@astrojs/sitemap`, `robots.txt`.
-- Self-hosted, subsetted fonts (EN only needed here), `font-display: swap`.
+  don't regress). Use one static OG image, 1200×630; no dynamic per-page OG
+  generation. The image does not exist yet.
+- `canonical`: `https://petrachuk.dev/`.
+- JSON-LD: `WebSite` with the author (`Person`, `url`
+  `https://petrachuk.com/en/`), and `SoftwareApplication` for Sipora. No
+  `BreadcrumbList`: the site has one page.
+- Sitemap via `@astrojs/sitemap` (`sitemap-index.xml` and `sitemap-0.xml`),
+  referenced from `robots.txt`. `lastmod` is a constant that is changed by hand
+  with the content, not the build time.
+- `404.html` with `noindex`, not in the sitemap. Whether nginx serves it is an
+  infrastructure decision of the owner.
+- Self-hosted fonts, Latin subset only, `font-display: swap`.
+- Analytics: none, unless the owner decides otherwise (`TASK.md`, "Open
+  questions for the owner").
 
 ## Accessibility requirements
 
@@ -146,10 +186,27 @@ collection.
           en.md
   ```
 
-  Fields: name, url, description, tags, `flagship` boolean (true for
-  Sipora).
+  Frontmatter: `locale`, `title`, `status`, `type`, `tags`, `url` (optional),
+  `flagship` (boolean, true for Sipora), `order` (number, position in the
+  grid). The description is the body of the file. The Zod schema of the
+  collection checks the fields.
+
+The tree shows the shape. The list of entries is in "Projects" above.
 
 No hardcoded repeated markup for project cards.
+
+## Delivery
+
+After the rebuild, deliver the contents of `dist/`, not the repository root.
+
+- The owner copies the files to the docroot on the server by hand. The server
+  takes nothing from the repository, so a push does not change the live site
+  (owner, 2026-12-22).
+- `dist/` is the output of `npm run build`. Source files, `docs/`, and
+  `node_modules/` do not belong in the docroot.
+- Until the rebuild is finished, the site consists of `index.html`, `style.css`,
+  `main.js`, and `favicon.svg` in the repository root. After the first delivery
+  of `dist/`, `style.css` and `main.js` in the docroot are not used any more.
 
 ## Output expectations
 

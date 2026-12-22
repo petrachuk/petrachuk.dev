@@ -22,12 +22,12 @@ spec.
 
 ## Before implementation
 
-Before writing any code, read `TASK.md` (this file), `AGENTS.md`, `docs/spec.md`, and
-`../DESIGN-SYSTEM.md` end-to-end and do an architecture review pass: look for
-contradictions, gaps, or ambiguities across these documents, and propose
-resolutions. Do not edit files or write code during this pass. Once the open
-questions below are resolved and this spec is confirmed as v1, begin
-implementation, and fold any resolved decisions back into these docs.
+The architecture review pass is done, and the owner confirmed the plan on
+2026-12-22. The decisions are in `docs/decisions/0001-rebuild-v1.md`,
+`docs/spec.md`, and `../DESIGN-SYSTEM.md`.
+
+Before you write code, get a design spec from the designer role and the owner's
+approval of this spec.
 
 ---
 
@@ -48,14 +48,13 @@ implementation, and fold any resolved decisions back into these docs.
 
 | Current | New |
 |---|---|
-| `#hero` | Hero section, same tagline spirit |
-| `#projects-grid` (populated by `main.js`, source unknown/inline — inspect current `main.js` before migration) | Astro content collection, one stable ID per project (folder-per-entity, EN now / RU-ready later — see `docs/spec.md` Content architecture), rendered at build time (no client-side fetch needed for build-time-known data) |
+| `#hero` | Hero section: a new `h1` that names the topic, the slogan stays as a tagline |
+| `#projects-grid` (inline array in `main.js`: Sipora, NetBridge, and a placeholder card; AuthCore is not there) | Astro content collection, one stable ID per project (folder-per-entity, EN now / RU-ready later — see `docs/spec.md` Content architecture), rendered at build time (no client-side fetch needed for build-time-known data) |
 | `#about` | About blurb, plain markdown — not a collection |
 | Footer nav | Footer links (petrachuk.com, GitHub, contact) |
 
-Action: read `main.js` first to see how the current projects grid is
-populated (inline array vs. fetch) before deciding the exact content
-collection schema — don't assume, verify.
+The entries, their sources, and the schema are in `docs/spec.md`, sections
+"Projects" and "Content architecture". The placeholder card is not migrated.
 
 ---
 
@@ -65,10 +64,10 @@ collection schema — don't assume, verify.
 
 - Full visual redesign matching the shared design system.
 - Astro rebuild.
-- Project content collection: migrate AuthCore, NetBridge, add a flagship
-  Sipora entry linking to `sipora.petrachuk.dev`.
-- SEO additions: JSON-LD (`WebSite`, optionally per-project schema),
-  sitemap.xml, refined OG/Twitter tags.
+- Project content collection with the entries of `docs/spec.md`, section
+  "Projects", and a flagship Sipora entry linking to `sipora.petrachuk.dev`.
+- SEO additions: JSON-LD, sitemap, `robots.txt`, OG image, refined OG/Twitter
+  tags (`docs/spec.md`, "SEO requirements").
 - GitHub Actions build pipeline (separate from `petrachuk.com`'s — this is
   its own repo).
 
@@ -89,9 +88,9 @@ collection schema — don't assume, verify.
    tokens as `petrachuk.com` (no legacy `tailwind.config.js/ts`; keep them in
    sync per `../DESIGN-SYSTEM.md` §7's note on propagating shared-token
    changes to both repos).
-2. **Project content collection** — migrate existing 2 projects, add Sipora
-   as a flagship entry, verify all links.
-3. **Layout build** — hero, projects grid (with flagship Sipora treatment),
+2. **Project content collection** — create the entries of
+   `docs/spec.md`, section "Projects", verify all links.
+3. **Layout build** — header, hero, projects grid (with flagship Sipora treatment),
    about, footer.
 4. **SEO pass** — JSON-LD, sitemap, refined meta tags.
 5. **QA** — Lighthouse (mobile), keyboard-only pass, link check
@@ -101,18 +100,29 @@ collection schema — don't assume, verify.
    typecheck, and build, producing a `dist/` artifact — same home
    Ubuntu/nginx host as `petrachuk.com` (see `../DESIGN-SYSTEM.md` §7
    "Hosting"), but this is its own repo with its own workflow and its own
-   nginx docroot, and delivery of `dist/` to that docroot is a separate
-   infrastructure decision, not designed here. The repository and its remote
-   exist (see Open questions).
+   nginx docroot. CI stops at the artifact. The repository and its remote
+   exist (see Open questions). The owner copies the contents of `dist/` to the
+   docroot by hand (`docs/spec.md`, "Delivery").
+
+When the build exists, do this in the same change: add it to
+`../tools/check.ps1`, update the check commands in this `AGENTS.md` and in the
+workspace `AGENTS.md`, and remove exception C1 (approved by the owner on
+2026-12-22).
 
 ---
 
-## Open questions for the owner (not blocking design/build start)
+## Open questions for the owner
 
 - Resolved 2026-12-19: the repository exists, with the remote
   `petrachuk/petrachuk.dev` (default branch `main`).
-- Nginx docroot path for petrachuk.dev on the home server, and how `dist/`
-  should be delivered there (see `../DESIGN-SYSTEM.md` §7 "Hosting" — this
-  is undecided, not defaulted to a specific mechanism).
-- Any additional projects beyond AuthCore/NetBridge/Sipora that should be
-  cataloged here now, or is the list currently complete?
+- Resolved 2026-12-22: delivery is manual (`docs/spec.md`, "Delivery"). The
+  docroot path is not recorded; the build does not need it.
+- Which of these projects are in the catalog: AuthCore, PresenceMonitor,
+  bodumo-android? Sipora and NetBridge are confirmed. This blocks milestone 2.
+- The status of NetBridge ("Paused" or "In Development") and of AuthCore, if it
+  is included. This blocks milestone 2.
+- For each other project that is included, the owner also gives the type. For
+  PresenceMonitor and bodumo-android the owner also gives the status, the tags,
+  the description source, and the link. This blocks milestone 2.
+- Analytics: none, or Yandex Metrika with a separate counter? Until the owner
+  answers, do not add analytics.
