@@ -115,12 +115,15 @@ Gap 24; the flagship card stands 24 above the grid. The CSS uses `:nth-child` on
 - The meta description names the projects. Update it when the catalog changes.
 
 ## Privacy page copy
-The owner approved this text on 2026-12-22. Sources for the Yandex facts, read on 2026-12-22: `https://yandex.com/support/metrica/en/general/cookie-usage`, `https://yandex.com/legal/confidential/en/`, `https://yandex.com/legal/metrica_termsofuse/` (clauses 2.1 and 5.8), `https://yandex.com/support/metrica/en/code/data-collected`.
+The owner approved this text on 2026-12-22, except the section "Server logs", which was added later on that day and waits for his approval. Source of "Server logs": the nginx and logrotate configuration of the server (owner, 2026-12-22): `petrachuk.dev.access.log` without a custom `log_format`, `daily`, `rotate 14`. Sources for the Yandex facts, read on 2026-12-22: `https://yandex.com/support/metrica/en/general/cookie-usage`, `https://yandex.com/legal/confidential/en/`, `https://yandex.com/legal/metrica_termsofuse/` (clauses 2.1 and 5.8), `https://yandex.com/support/metrica/en/code/data-collected`.
 
 > # Privacy policy
 > Last updated: December 22, 2026
 >
 > I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a question about your data, write to me at alex@petrachuk.com (a `mailto:` link).
+>
+> ## Server logs
+> The web server records each request in a log: your IP address, the date and time, the page or file that you request, the page that you came from, and the name and version of your browser and system. This does not depend on your choice about analytics. I use the logs to find errors and abuse. They are kept on my own server and are deleted after about two weeks.
 >
 > ## Analytics
 > If you allow it, I use Yandex Metrika, a web analytics service, to see how many people visit this site and where they come from. It starts only after you click "Allow". If you click "Decline" or make no choice, it does not load.

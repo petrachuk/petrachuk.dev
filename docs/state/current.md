@@ -20,7 +20,7 @@ The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The
 - —
 
 ## Next step
-1. The owner answers the question about the nginx logs (`TASK.md`). If the logs keep IP addresses, add this to `/privacy/`.
+1. The owner approves the section "Server logs" of `/privacy/` (`docs/design-spec.md`).
 2. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, the consent notice, the first visit in Metrika, `/privacy/`, the 404 page.
 
 ## Open questions

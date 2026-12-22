@@ -122,5 +122,5 @@ and has not run on GitHub yet; the delivery is open.
   approved the text of `/privacy/` on the same day (`docs/design-spec.md`).
 - Resolved 2026-12-22: the contact address is `CONTACT_EMAIL` in
   `src/data/links.ts`.
-- Does nginx keep access logs with IP addresses, and for how long? If it does,
-  `/privacy/` must say so.
+- nginx keeps access logs with IP addresses for about two weeks (owner,
+  2026-12-22). Open: the owner approves the section "Server logs" of `/privacy/`.
