@@ -115,7 +115,7 @@ Gap 24; the flagship card stands 24 above the grid. The CSS uses `:nth-child` on
 - The meta description names the projects. Update it when the catalog changes.
 
 ## Privacy page copy
-The owner approved the page and its requirements on 2026-12-22; the final wording waits for his approval. Sources for the Yandex facts, read on 2026-12-22: `https://yandex.com/support/metrica/en/general/cookie-usage`, `https://yandex.com/legal/confidential/en/`, `https://yandex.com/legal/metrica_termsofuse/` (clauses 2.1 and 5.8), `https://yandex.com/support/metrica/en/code/data-collected`.
+The owner approved this text on 2026-12-22. Sources for the Yandex facts, read on 2026-12-22: `https://yandex.com/support/metrica/en/general/cookie-usage`, `https://yandex.com/legal/confidential/en/`, `https://yandex.com/legal/metrica_termsofuse/` (clauses 2.1 and 5.8), `https://yandex.com/support/metrica/en/code/data-collected`.
 
 > # Privacy policy
 > Last updated: December 22, 2026

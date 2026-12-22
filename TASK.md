@@ -118,8 +118,8 @@ and has not run on GitHub yet; the delivery is open.
 - Resolved 2026-12-22: the projects and their statuses (`docs/spec.md`,
   "Projects").
 - Resolved 2026-12-22: the counter ID is 115268061 (`src/data/analytics.ts`).
-- Resolved 2026-12-22: the counter starts only after consent. Open: the owner
-  approves the final text of `/privacy/` (`docs/design-spec.md`).
+- Resolved 2026-12-22: the counter starts only after consent. The owner
+  approved the text of `/privacy/` on the same day (`docs/design-spec.md`).
 - Resolved 2026-12-22: the contact address is `CONTACT_EMAIL` in
   `src/data/links.ts`.
 - Does nginx keep access logs with IP addresses, and for how long? If it does,

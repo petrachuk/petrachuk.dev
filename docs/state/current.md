@@ -1,6 +1,6 @@
 # Current state
 
-Based on commit: 683f881
+Based on commit: 43f1041
 Updated: 2026-12-22
 
 ## Stage
@@ -20,7 +20,7 @@ The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The
 - —
 
 ## Next step
-1. The owner approves the text of `/privacy/` and answers the question about the nginx logs (`TASK.md`).
+1. The owner answers the question about the nginx logs (`TASK.md`). If the logs keep IP addresses, add this to `/privacy/`.
 2. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, the consent notice, the first visit in Metrika, `/privacy/`, the 404 page.
 
 ## Open questions
