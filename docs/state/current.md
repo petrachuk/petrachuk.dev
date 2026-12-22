@@ -4,7 +4,7 @@ Based on commit: 8a087f7
 Updated: 2026-12-22
 
 ## Stage
-The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The live site is still the old hand-built page.
+The Astro rebuild (`TASK.md`) is live since 2026-12-22. The files of the live site are the same as in `dist/`, and the server uses `404.html` (checked on 2026-12-23).
 
 ## Done
 - 2026-12-22, decision of the owner: Yandex Metrika, the consent notice, and the "Cookie settings" button are removed, and the build has no JavaScript file. `/privacy/` has the short text that the owner approved (`docs/design-spec.md`, "Privacy page copy"). `AGENTS.md`: the repository map no longer names the counter ID and `src/scripts/`. This replaces the counter in the entry below.
@@ -21,7 +21,7 @@ The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The
 - —
 
 ## Next step
-1. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, `/privacy/`, the 404 page.
+1. Run Lighthouse mobile on the live site. The owner submits the sitemap in Google Search Console and Yandex Webmaster.
 
 ## Open questions
 - `TASK.md`, section "Open questions for the owner".
