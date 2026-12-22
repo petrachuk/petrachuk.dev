@@ -4,7 +4,7 @@ Based on commit: 683f881
 Updated: 2026-12-22
 
 ## Stage
-The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The live site is still the old hand-built page. The placeholder contact address blocks the delivery.
+The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The live site is still the old hand-built page.
 
 ## Done
 - 2026-12-22: the Astro site: `/`, `/privacy/`, `404.html`, the catalog with four projects, SEO, the consent notice with the Metrika counter 115268061, CI. The old root files are deleted. The full check includes the build; exception C1 is removed.
@@ -20,9 +20,8 @@ The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The
 - —
 
 ## Next step
-1. The owner gives the contact address. Set `CONTACT_EMAIL` in `src/data/links.ts`, delete the `PLACEHOLDER` comment, and build.
-2. The owner approves the text of `/privacy/` and answers the question about the nginx logs (`TASK.md`).
-3. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, the consent notice, the first visit in Metrika, `/privacy/`, the 404 page.
+1. The owner approves the text of `/privacy/` and answers the question about the nginx logs (`TASK.md`).
+2. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, the consent notice, the first visit in Metrika, `/privacy/`, the 404 page.
 
 ## Open questions
 - `TASK.md`, section "Open questions for the owner".

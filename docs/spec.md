@@ -134,7 +134,9 @@ keep or tighten).
 
 #### Footer
 
-- Links: `petrachuk.com`, GitHub, contact (email).
+- Links: `petrachuk.com`, GitHub, contact (email). `src/components/EmailLink.astro`
+  writes the address as HTML character references against simple address
+  collectors (owner request, 2026-12-22).
 - Copyright line with the name "Alexei Petrachuk".
 - Colophon optional.
 

@@ -120,7 +120,7 @@ The owner approved the page and its requirements on 2026-12-22; the final wordin
 > # Privacy policy
 > Last updated: December 22, 2026
 >
-> I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a question about your data, write to me at (contact address: the owner has not confirmed it yet, see `TASK.md`).
+> I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a question about your data, write to me at alex@petrachuk.com (a `mailto:` link).
 >
 > ## Analytics
 > If you allow it, I use Yandex Metrika, a web analytics service, to see how many people visit this site and where they come from. It starts only after you click "Allow". If you click "Decline" or make no choice, it does not load.

@@ -1,5 +1,6 @@
 ---
-import { CONTACT_EMAIL, LINKS } from "@/data/links";
+import EmailLink from "@/components/EmailLink.astro";
+import { LINKS } from "@/data/links";
 import { SITE_NAME } from "@/data/seo";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
@@ -40,8 +41,7 @@ const h2 = "mt-8 mb-3 text-lg font-semibold text-text-primary";
       <p>
         I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a
         question about your data, write to me at
-        <a href={`mailto:${CONTACT_EMAIL}`} class="text-link">{CONTACT_EMAIL}</a
-        >.
+        <EmailLink class="text-link" />.
       </p>
 
       <h2 class={h2}>Analytics</h2>

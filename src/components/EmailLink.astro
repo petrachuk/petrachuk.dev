@@ -1,0 +1,23 @@
+---
+/*
+ * A mailto link with the address written as HTML character references. The link
+ * works without JavaScript. This stops only collectors that search the HTML
+ * source for an address and do not decode it.
+ */
+import { CONTACT_EMAIL } from "@/data/links";
+
+export interface Props {
+  /** The link text. Without it, the link shows the address. */
+  label?: string;
+  class: string;
+}
+
+const { label, class: className } = Astro.props;
+
+const encode = (text: string) =>
+  Array.from(text, (char) => `&#${char.codePointAt(0)};`).join("");
+
+const html = `<a href="${encode(`mailto:${CONTACT_EMAIL}`)}" class="${className}">${label ?? encode(CONTACT_EMAIL)}</a>`;
+---
+
+<Fragment set:html={html} />
