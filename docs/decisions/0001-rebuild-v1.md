@@ -21,3 +21,6 @@ The full description is in `docs/spec.md` and `../DESIGN-SYSTEM.md` §4, §6, §
 ## Consequences
 - petrachuk.com and petrachuk.dev have different URL schemes and layouts. The tokens and the other shared components stay the same.
 - The open points are in `TASK.md`, "Open questions for the owner".
+
+## Update 2026-12-22: analytics
+The earlier decision to use a Yandex Metrika counter that starts only after consent (recorded in `docs/spec.md`, "SEO requirements", not in the table above) is superseded on 2026-12-22 by the owner's decision: no analytics counter and no consent notice. See `../DESIGN-SYSTEM.md` §8.1.

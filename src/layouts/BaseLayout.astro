@@ -1,11 +1,9 @@
 ---
 import "@/styles/global.css";
 import type { ComponentProps } from "astro/types";
-import ConsentNotice from "@/components/ConsentNotice.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import Seo from "@/components/Seo.astro";
-import { COUNTER_ID } from "@/data/analytics";
 
 export type Props = ComponentProps<typeof Seo>;
 ---
@@ -35,6 +33,5 @@ export type Props = ComponentProps<typeof Seo>;
       <slot />
     </main>
     <Footer />
-    {COUNTER_ID !== null && <ConsentNotice />}
   </body>
 </html>

@@ -87,26 +87,10 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
-
-  /* The consent script moves the focus here. `main` is not a control. */
-  main:focus-visible {
-    outline: none;
-  }
-
-  /* Keeps a focused element above the consent notice. */
-  html.has-consent-bar {
-    scroll-padding-bottom: 160px;
-  }
-
-  @media (min-width: 768px) {
-    html.has-consent-bar {
-      scroll-padding-bottom: 96px;
-    }
-  }
 }
 
 @layer components {
-  /* Page container: header, sections, footer, and the consent notice. */
+  /* Page container: header, sections, and footer. */
   .container-page {
     width: 100%;
     max-width: var(--container-6xl);

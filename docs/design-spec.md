@@ -74,17 +74,9 @@ Gap 24; the flagship card stands 24 above the grid. The CSS uses `:nth-child` on
 
 ## About, footer, other pages
 - About: `text-base text-text-secondary`, max 60ch, paragraph gap 16. Text links: `accent`, underlined, no underline on hover.
-- Footer: top `border`, padding 32, `text-sm text-text-secondary`. Nav, `aria-label` "Footer navigation": petrachuk.com, GitHub, Contact, Privacy, and the button "Cookie settings". Gap 24 between the links, wrap without a row gap. Copyright on the right from 768, below the links under 768.
-- `/privacy/`: the same header and footer; `h1` `text-2xl`; `h2` `text-lg font-semibold`, 32 above, 12 below; text as in About, max 65ch; padding 64, from 1024: 96 top.
+- Footer: top `border`, padding 32, `text-sm text-text-secondary`. Nav, `aria-label` "Footer navigation": petrachuk.com, GitHub, Contact, Privacy. Gap 24 between the links, wrap without a row gap. Copyright on the right from 768, below the links under 768.
+- `/privacy/`: the same header and footer; `h1` `text-2xl`; text as in About, max 65ch; padding 64, from 1024: 96 top.
 - 404: the same header and footer; `main` padding 96; "404" in `font-mono text-sm text-accent`, then the `h1`, the text 16 below, buttons 32 below: "Go to the homepage" (primary, `/`), "View projects" (ghost, `/#projects`).
-
-## Consent notice
-- Last child of `<body>`, `role="region"`, `aria-label` "Analytics cookies". Sticky at the bottom, takes its own space after the footer. Static if the viewport height is under 480.
-- `bg-bg-elevated`, top `border`, padding 12 plus the safe area. No backdrop, shadow, or animation.
-- Text `text-sm text-text-secondary`. Buttons "Allow" and "Decline": both ghost, equal width, at least 44 high, gap 12. Below 768 in one row under the text; from 768 on the right, each at least 120 wide, and they do not shrink.
-- No close button. Scrolling is not consent.
-- "Cookie settings" opens the notice again, states the current choice ("Your current choice: Allow." or "Your current choice: Decline."), and moves the focus to "Allow". After the choice, the focus returns to "Cookie settings".
-- Scroll padding while the notice shows: bottom 160, from 768: 96.
 
 ## Images
 - Sipora: the app icon `design/store/playstore-icon-512.png` of the app repository `petrachuk/Sipora` (commit `d8f74a9`), copied without a change. Do not redraw it (owner, 2026-12-22). Alt: "Sipora app icon: an outlined drop".
@@ -108,37 +100,22 @@ Gap 24; the flagship card stands 24 above the grid. The CSS uses `:nth-child` on
 | Description | Catalog of projects by Alexei Petrachuk: the Android app Sipora, an Arduino desk presence detector, and the .NET projects NetBridge and AuthCore. |
 | 404 title | Page not found \| petrachuk.dev |
 | 404 `h1`, text | Page not found / The page you're looking for doesn't exist or has moved. |
-| Notice | May Yandex Metrika count visits to this site? It uses cookies. Details are in the privacy policy. |
 | Copyright | © 2026 Alexei Petrachuk |
 
 - Use a non-breaking space before ‰.
 - The meta description names the projects. Update it when the catalog changes.
 
 ## Privacy page copy
-The owner approved this text on 2026-12-22, except the section "Server logs", which was added later on that day and waits for his approval. Source of "Server logs": the nginx and logrotate configuration of the server (owner, 2026-12-22): `petrachuk.dev.access.log` without a custom `log_format`, `daily`, `rotate 14`. Sources for the Yandex facts, read on 2026-12-22: `https://yandex.com/support/metrica/en/general/cookie-usage`, `https://yandex.com/legal/confidential/en/`, `https://yandex.com/legal/metrica_termsofuse/` (clauses 2.1 and 5.8), `https://yandex.com/support/metrica/en/code/data-collected`.
+The owner approved this text on 2026-12-22. It replaces the earlier privacy policy. The split into paragraphs is not part of the approval. The page has no "last updated" date. Source of "about two weeks": the nginx and logrotate configuration of the server (owner, 2026-12-22): `petrachuk.dev.access.log`, `daily`, `rotate 14`.
 
-> # Privacy policy
-> Last updated: December 22, 2026
+> # Privacy
 >
-> I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a question about your data, write to me at alex@petrachuk.com (a `mailto:` link).
+> This is my personal site. It has no analytics, cookies, ads, or accounts.
 >
-> ## Server logs
-> The web server records each request in a log: your IP address, the date and time, the page or file that you request, the page that you came from, and the name and version of your browser and system. This does not depend on your choice about analytics. I use the logs to find errors and abuse. They are kept on my own server and are deleted after about two weeks.
+> Like most websites, the server keeps a log with IP addresses for about two weeks, to block attacks.
 >
-> ## Analytics
-> If you allow it, I use Yandex Metrika, a web analytics service, to see how many people visit this site and where they come from. It starts only after you click "Allow". If you click "Decline" or make no choice, it does not load.
+> Questions: alex@petrachuk.com (a `mailto:` link).
 >
-> Metrika collects the addresses of the pages that you open, the page that you came from, your IP address, your approximate location, your browser and its language, your device, and your screen size. Yandex may also estimate your age, gender, and interests. Session recording is off.
->
-> ## Cookies
-> Metrika stores cookies and similar data in your browser. The cookies that recognize a returning visitor last 1 year. Some technical cookies last up to 2 years, and in some countries a Yandex cookie can last longer. Yandex publishes the [full list of Metrika cookies](https://yandex.com/support/metrica/en/general/cookie-usage).
->
-> ## Who processes the data
-> The data goes to YANDEX LLC (Russia), which processes it under the [Yandex privacy policy](https://yandex.com/legal/confidential/en/).
->
-> ## Your choice
-> Your choice, "Allow" or "Decline", is stored in your browser and is not sent to me. To change it, click "Cookie settings" at the bottom of any page. "Decline" also deletes the Metrika cookies that this site can access. My site sipora.petrachuk.dev can share these cookies, so they are deleted there too.
->
-> To block Metrika on all websites, you can install the [Yandex Metrica opt-out add-on](https://yandex.com/support/metrica/en/general/opt-out).
+> — Alexei Petrachuk
 
-Title: "Privacy Policy: Analytics and Cookies | petrachuk.dev". Description: "How petrachuk.dev uses Yandex Metrika: what data it collects, how long the cookies last, who processes the data, and how to change your choice."
+Title: "Privacy: No Analytics, Cookies, or Ads | petrachuk.dev". Description: "petrachuk.dev has no analytics, cookies, ads, or accounts. The server keeps a log with IP addresses for about two weeks, to block attacks."

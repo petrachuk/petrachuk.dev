@@ -1,6 +1,5 @@
 ---
 import EmailLink from "@/components/EmailLink.astro";
-import { LINKS } from "@/data/links";
 import { SITE_NAME } from "@/data/seo";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
@@ -17,89 +16,34 @@ const breadcrumbs = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Privacy policy",
+      name: "Privacy",
       item: new URL("/privacy/", Astro.site).href,
     },
   ],
 };
-
-const h2 = "mt-8 mb-3 text-lg font-semibold text-text-primary";
 ---
 
 <BaseLayout
-  title="Privacy Policy: Analytics and Cookies | petrachuk.dev"
-  description="How petrachuk.dev uses Yandex Metrika: what data it collects, how long the cookies last, who processes the data, and how to change your choice."
+  title="Privacy: No Analytics, Cookies, or Ads | petrachuk.dev"
+  description="petrachuk.dev has no analytics, cookies, ads, or accounts. The server keeps a log with IP addresses for about two weeks, to block attacks."
   path="/privacy/"
   jsonLd={[breadcrumbs]}
 >
   <div class="container-page py-16 lg:pt-24">
     <div class="text-text-secondary max-w-[65ch] text-base [&_p+p]:mt-4">
-      <h1 class="text-text-primary mb-4 text-2xl font-semibold">
-        Privacy policy
-      </h1>
-      <p>Last updated: December 22, 2026</p>
+      <h1 class="text-text-primary mb-4 text-2xl font-semibold">Privacy</h1>
       <p>
-        I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a
-        question about your data, write to me at
-        <EmailLink class="text-link" />.
-      </p>
-
-      <h2 class={h2}>Server logs</h2>
-      <p>
-        The web server records each request in a log: your IP address, the date
-        and time, the page or file that you request, the page that you came
-        from, and the name and version of your browser and system. This does not
-        depend on your choice about analytics. I use the logs to find errors and
-        abuse. They are kept on my own server and are deleted after about two
-        weeks.
-      </p>
-
-      <h2 class={h2}>Analytics</h2>
-      <p>
-        If you allow it, I use Yandex Metrika, a web analytics service, to see
-        how many people visit this site and where they come from. It starts only
-        after you click "Allow". If you click "Decline" or make no choice, it
-        does not load.
+        This is my personal site. It has no analytics, cookies, ads, or
+        accounts.
       </p>
       <p>
-        Metrika collects the addresses of the pages that you open, the page that
-        you came from, your IP address, your approximate location, your browser
-        and its language, your device, and your screen size. Yandex may also
-        estimate your age, gender, and interests. Session recording is off.
-      </p>
-
-      <h2 class={h2}>Cookies</h2>
-      <p>
-        Metrika stores cookies and similar data in your browser. The cookies
-        that recognize a returning visitor last 1 year. Some technical cookies
-        last up to 2 years, and in some countries a Yandex cookie can last
-        longer. Yandex publishes the
-        <a href={LINKS.metrikaCookies} class="text-link"
-          >full list of Metrika cookies</a
-        >.
-      </p>
-
-      <h2 class={h2}>Who processes the data</h2>
-      <p>
-        The data goes to YANDEX LLC (Russia), which processes it under the
-        <a href={LINKS.yandexPrivacy} class="text-link">Yandex privacy policy</a
-        >.
-      </p>
-
-      <h2 class={h2}>Your choice</h2>
-      <p>
-        Your choice, "Allow" or "Decline", is stored in your browser and is not
-        sent to me. To change it, click "Cookie settings" at the bottom of any
-        page. "Decline" also deletes the Metrika cookies that this site can
-        access. My site sipora.petrachuk.dev can share these cookies, so they
-        are deleted there too.
+        Like most websites, the server keeps a log with IP addresses for about
+        two weeks, to block attacks.
       </p>
       <p>
-        To block Metrika on all websites, you can install the
-        <a href={LINKS.metrikaOptOut} class="text-link"
-          >Yandex Metrica opt-out add-on</a
-        >.
+        Questions: <EmailLink class="text-link" />.
       </p>
+      <p>— Alexei Petrachuk</p>
     </div>
   </div>
 </BaseLayout>

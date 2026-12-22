@@ -1,12 +1,13 @@
 # Current state
 
-Based on commit: 43f1041
+Based on commit: 8a087f7
 Updated: 2026-12-22
 
 ## Stage
 The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The live site is still the old hand-built page.
 
 ## Done
+- 2026-12-22, decision of the owner: Yandex Metrika, the consent notice, and the "Cookie settings" button are removed, and the build has no JavaScript file. `/privacy/` has the short text that the owner approved (`docs/design-spec.md`, "Privacy page copy"). `AGENTS.md`: the repository map no longer names the counter ID and `src/scripts/`. This replaces the counter in the entry below.
 - 2026-12-22: the Astro site: `/`, `/privacy/`, `404.html`, the catalog with four projects, SEO, the consent notice with the Metrika counter 115268061, CI. The old root files are deleted. The full check includes the build; exception C1 is removed.
 - 2026-12-22: review before the rebuild; decisions of the owner in `docs/decisions/0001-rebuild-v1.md`, `docs/spec.md`, and `../DESIGN-SYSTEM.md`. `AGENTS.md`: Tailwind CSS is allowed, a content fidelity rule is added (approved by the owner). Delivery is manual, from `dist/` (`docs/spec.md`, "Delivery").
 - 2026-12-20: smoke-test checks 2 and 3 reworded after six runs in three agents. Check 2 asked only for prohibitions but expected the commit and SEO obligations too; check 3 expected only `AGENTS.md` and `CLAUDE.md`, but all agents also named the file-map documents, which is correct. Earlier "partial" and "fail" results of checks 2 and 3 came from the wording of the test, not from the agent files.
@@ -20,14 +21,14 @@ The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The
 - —
 
 ## Next step
-1. The owner approves the section "Server logs" of `/privacy/` (`docs/design-spec.md`).
-2. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, the consent notice, the first visit in Metrika, `/privacy/`, the 404 page.
+1. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, `/privacy/`, the 404 page.
 
 ## Open questions
 - `TASK.md`, section "Open questions for the owner".
 - `npm audit` reports advisories on the dependency versions, which are the same as in `../HomePage/`. An upgrade of both sites is a separate task.
 
 ## Check results
+- 2026-12-22, after the removal of Yandex Metrika: `pwsh tools/check.ps1` of the workspace passed; the independent review found no code defects.
 - 2026-12-22, the owner's Windows machine: `pwsh tools/check.ps1` of the workspace passed with the build of this site. The code review and the design review are done, and their findings are fixed.
 
 ## Checks not run

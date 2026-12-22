@@ -78,8 +78,8 @@ Do not rewrite existing text only to follow these rules. Apply them to the parag
 | Format | `npm run format` |
 
 ## Repository map
-- `src/content/projects/` — the catalog, one folder per project. `src/data/` — addresses, SEO constants, counter ID.
-- `src/pages/`, `src/components/`, `src/layouts/`, `src/scripts/`, `src/styles/` — the Astro site. `public/` — fonts, images, `robots.txt`.
+- `src/content/projects/` — the catalog, one folder per project. `src/data/` — addresses, SEO constants.
+- `src/pages/`, `src/components/`, `src/layouts/`, `src/styles/` — the Astro site. `public/` — fonts, images, `robots.txt`.
 - `TASK.md` — the Astro rebuild: milestones, open questions.
 - `docs/` — specification of the site, decisions, state, smoke-test. `tools/agent-standard/` — structural check.
 

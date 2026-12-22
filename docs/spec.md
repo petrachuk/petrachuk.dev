@@ -134,17 +134,17 @@ keep or tighten).
 
 #### Footer
 
-- Links: `petrachuk.com`, GitHub, contact (email). `src/components/EmailLink.astro`
-  writes the address as HTML character references against simple address
-  collectors (owner request, 2026-12-22).
+- Links: `petrachuk.com`, GitHub, contact (email), Privacy (`/privacy/`).
+  `src/components/EmailLink.astro` writes the address as HTML character
+  references against simple address collectors (owner request, 2026-12-22).
 - Copyright line with the name "Alexei Petrachuk".
 - Colophon optional.
 
 ### `/privacy/`
 
-The privacy policy for the analytics counter. The copy is in
-`docs/design-spec.md`, "Privacy page copy". The footer and the consent notice
-link to it.
+A short privacy text: the site has no analytics, cookies, ads, or accounts, and
+the server keeps a log with IP addresses. The copy is in `docs/design-spec.md`,
+"Privacy page copy". The footer links to it.
 
 ### 404
 
@@ -168,19 +168,8 @@ link to it.
 - `404.html` with `noindex`, not in the sitemap. Whether nginx serves it is an
   infrastructure decision of the owner.
 - Self-hosted fonts, Latin subset only, `font-display: swap`.
-- Analytics: Yandex Metrika with a separate counter (owner, 2026-12-22). It
-  starts after the `load` event, with Session Replay, the click map, and the
-  link map off.
-  - The counter starts only after the visitor gives consent (owner, 2026-12-22),
-    with a notice as on sipora.petrachuk.dev
-    (`../SiporaWebsite/docs/analytics-plan.md`, "Consent notice"; design:
-    `docs/design-spec.md`).
-  - Metrika can set cookies on `.petrachuk.dev`. Both sites then share them, and
-    "Decline" on one site also deletes the cookies of the other.
-  - The counter ID is `COUNTER_ID` in `src/data/analytics.ts`. If it is `null`,
-    the build has no notice, no "Cookie settings" button, and no analytics
-    script. The text of `/privacy/` describes the notice, so do not deliver the
-    site in this state.
+- Analytics: none. No counter, no analytics cookies, no consent notice (owner,
+  2026-12-22; `../DESIGN-SYSTEM.md` §8.1).
 
 ## Accessibility requirements
 

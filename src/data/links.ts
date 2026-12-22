@@ -6,7 +6,4 @@ export const CONTACT_EMAIL = "alex@petrachuk.com";
 export const LINKS = {
   personalSite: "https://petrachuk.com/en/",
   github: "https://github.com/petrachuk",
-  metrikaCookies: "https://yandex.com/support/metrica/en/general/cookie-usage",
-  metrikaOptOut: "https://yandex.com/support/metrica/en/general/opt-out",
-  yandexPrivacy: "https://yandex.com/legal/confidential/en/",
 };

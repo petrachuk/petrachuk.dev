@@ -117,10 +117,11 @@ and has not run on GitHub yet; the delivery is open.
   docroot path is not recorded; the build does not need it.
 - Resolved 2026-12-22: the projects and their statuses (`docs/spec.md`,
   "Projects").
-- Resolved 2026-12-22: the counter ID is 115268061 (`src/data/analytics.ts`).
-- Resolved 2026-12-22: the counter starts only after consent. The owner
-  approved the text of `/privacy/` on the same day (`docs/design-spec.md`).
+- Resolved 2026-12-22: the site has no analytics counter, no analytics cookies,
+  and no consent notice (owner; `../DESIGN-SYSTEM.md` §8.1). This replaces the
+  earlier decisions about a Metrika counter with consent.
 - Resolved 2026-12-22: the contact address is `CONTACT_EMAIL` in
   `src/data/links.ts`.
-- nginx keeps access logs with IP addresses for about two weeks (owner,
-  2026-12-22). Open: the owner approves the section "Server logs" of `/privacy/`.
+- Resolved 2026-12-22: nginx keeps access logs with IP addresses for about two
+  weeks (owner). The owner approved the text of `/privacy/`
+  (`docs/design-spec.md`, "Privacy page copy").

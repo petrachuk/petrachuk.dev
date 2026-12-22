@@ -1,6 +1,5 @@
 ---
 import EmailLink from "@/components/EmailLink.astro";
-import { COUNTER_ID } from "@/data/analytics";
 import { LINKS } from "@/data/links";
 import { AUTHOR_NAME } from "@/data/seo";
 
@@ -17,19 +16,6 @@ const linkClasses =
       <a href={LINKS.github} class={linkClasses}>GitHub</a>
       <EmailLink label="Contact" class={linkClasses} />
       <a href="/privacy/" class={linkClasses}>Privacy</a>
-      {
-        COUNTER_ID !== null && (
-          // The consent script shows the button: without JavaScript it cannot work.
-          <button
-            type="button"
-            data-consent-settings
-            class:list={[linkClasses, "cursor-pointer"]}
-            hidden
-          >
-            Cookie settings
-          </button>
-        )
-      }
     </nav>
     <p class="shrink-0">© 2026 {AUTHOR_NAME}</p>
   </div>
