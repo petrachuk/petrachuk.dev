@@ -20,10 +20,10 @@ The live site is the hand-built single page (`index.html`, `style.css`, `main.js
 
 ## Next step
 1. A design spec from the designer role, then the owner's approval of it.
-2. Milestone 1 of `TASK.md`. Milestone 2 waits for the owner's answers about the projects and the statuses.
+2. Milestone 1 of `TASK.md`.
 
 ## Open questions
-- The list of projects, two statuses, and analytics wait for the owner. All open questions are in `TASK.md`, section "Open questions for the owner".
+- The ID of the Metrika counter and the form of consent wait for the owner. All open questions are in `TASK.md`, section "Open questions for the owner".
 
 ## Checks not run
 - smoke-test pending after the change of `AGENTS.md` on 2026-12-22.

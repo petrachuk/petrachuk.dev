@@ -117,12 +117,9 @@ workspace `AGENTS.md`, and remove exception C1 (approved by the owner on
   `petrachuk/petrachuk.dev` (default branch `main`).
 - Resolved 2026-12-22: delivery is manual (`docs/spec.md`, "Delivery"). The
   docroot path is not recorded; the build does not need it.
-- Which of these projects are in the catalog: AuthCore, PresenceMonitor,
-  bodumo-android? Sipora and NetBridge are confirmed. This blocks milestone 2.
-- The status of NetBridge ("Paused" or "In Development") and of AuthCore, if it
-  is included. This blocks milestone 2.
-- For each other project that is included, the owner also gives the type. For
-  PresenceMonitor and bodumo-android the owner also gives the status, the tags,
-  the description source, and the link. This blocks milestone 2.
-- Analytics: none, or Yandex Metrika with a separate counter? Until the owner
-  answers, do not add analytics.
+- Resolved 2026-12-22: the projects and their statuses (`docs/spec.md`,
+  "Projects").
+- The ID of the separate Yandex Metrika counter for petrachuk.dev. This blocks
+  only the counter.
+- Does the counter start only after consent, as on sipora.petrachuk.dev
+  (recommended)? If yes, the owner approves the text about the collected data.

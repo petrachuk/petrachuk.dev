@@ -104,11 +104,14 @@ Entries and sources:
 | Project | Status | Type | Tags | Description source | Link |
 |---|---|---|---|---|---|
 | Sipora | Released | Mobile App | Android, Kotlin, Jetpack Compose, Room (given by the owner, 2026-12-22) | The English pages of `../SiporaWebsite/` | `https://sipora.petrachuk.dev/` |
-| NetBridge | Open: owner | Backend Library | As in `../HomePage/src/content/projects/netbridge/en.md` | The same file | `https://github.com/petrachuk/NetBridge` |
+| PresenceMonitor | In Development | Arduino Device | C++, Arduino | `README.md` of the repository on GitHub | `https://github.com/petrachuk/PresenceMonitor` |
+| NetBridge | Paused | Backend Library | As in `../HomePage/src/content/projects/netbridge/en.md` | The same file | `https://github.com/petrachuk/NetBridge` |
+| AuthCore | Paused | Backend Service | As in `../HomePage/src/content/projects/authcore/en.md` | The same file | `https://github.com/petrachuk/AuthCore` |
 
-AuthCore, PresenceMonitor, and bodumo-android: the owner has not decided yet
-(`TASK.md`, "Open questions for the owner"). If AuthCore is included, its source
-is `../HomePage/src/content/projects/authcore/en.md`.
+The table gives the order of the entries. The owner chose the projects on
+2026-12-22; bodumo-android is not in the catalog. The types of PresenceMonitor
+and AuthCore and the status word of PresenceMonitor are proposals of the tech
+lead: the owner said that it is not abandoned and that more work is planned.
 
 - The text about Sipora follows the English content rules of
   `../SiporaWebsite/docs/spec.md`: no medical, safety, legal compliance, or
@@ -157,8 +160,16 @@ keep or tighten).
 - `404.html` with `noindex`, not in the sitemap. Whether nginx serves it is an
   infrastructure decision of the owner.
 - Self-hosted fonts, Latin subset only, `font-display: swap`.
-- Analytics: none, unless the owner decides otherwise (`TASK.md`, "Open
-  questions for the owner").
+- Analytics: Yandex Metrika with a separate counter (owner, 2026-12-22). It
+  starts after the `load` event, with Session Replay, the click map, and the
+  link map off.
+  - Proposal, not confirmed by the owner: the counter starts only after consent,
+    with a notice as on sipora.petrachuk.dev
+    (`../SiporaWebsite/docs/analytics-plan.md`, "Consent notice"). The notice
+    needs a text about the collected data that the owner approves.
+  - Metrika can set cookies on `.petrachuk.dev`. Both sites then share them, and
+    "Decline" on one site also deletes the cookies of the other.
+  - Do not add the counter before the owner gives its ID.
 
 ## Accessibility requirements
 
