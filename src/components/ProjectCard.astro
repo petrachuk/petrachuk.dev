@@ -1,0 +1,42 @@
+---
+import { render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import ProjectMeta from "@/components/ProjectMeta.astro";
+import TagList from "@/components/TagList.astro";
+import { cardClasses, linkedCardClasses } from "@/lib/card";
+import { linkText, type Project } from "@/lib/projects";
+
+export interface Props {
+  entry: Project;
+}
+
+const { entry } = Astro.props;
+const { title, status, type, tags, url } = entry.data;
+const { Content } = await render(entry);
+---
+
+<li class:list={[cardClasses, "flex flex-col", url && linkedCardClasses]}>
+  <h3 class="text-text-primary text-lg font-semibold">{title}</h3>
+  <ProjectMeta status={status} type={type} />
+  <div class="text-text-secondary mt-3 max-w-[60ch] text-sm">
+    <Content />
+  </div>
+  <div class="mt-auto pt-4">
+    <TagList tags={tags} />
+  </div>
+  {
+    url && (
+      <a
+        href={url}
+        class="text-accent mt-4 inline-flex items-center gap-1 self-start font-mono text-sm before:absolute before:inset-0 focus-visible:outline-hidden"
+      >
+        {linkText(title, url)}
+        <Icon
+          name="lucide:arrow-up-right"
+          aria-hidden="true"
+          class="size-3.5 shrink-0"
+        />
+      </a>
+    )
+  }
+</li>

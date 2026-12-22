@@ -1,0 +1,15 @@
+---
+export interface Props {
+  status: string;
+  type: string;
+}
+
+const { status, type } = Astro.props;
+---
+
+<dl class="mt-3 grid grid-cols-[6ch_1fr] gap-x-3 gap-y-1 font-mono text-xs">
+  <dt class="text-text-secondary">status</dt>
+  <dd class="text-text-primary">{status}</dd>
+  <dt class="text-text-secondary">type</dt>
+  <dd class="text-text-primary">{type}</dd>
+</dl>

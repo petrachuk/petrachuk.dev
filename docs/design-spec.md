@@ -12,13 +12,14 @@ The owner approved this design and the page copy on 2026-12-22. Sizes are in px,
 - Reduced motion: no smooth scroll and no translate; colour changes stay.
 - Skip link "Skip to main content" to `#main-content`: first element of `<body>`, visible only on focus; fixed, 16 from the top and the left, `bg-bg-elevated`, `text-accent`, `text-sm`, padding 8/16.
 - Interactive targets in the header, the footer, and buttons are at least 44 high.
+- `body` is at least as high as the viewport, so the footer stays at the bottom on short pages.
 - Outline: `header` > `nav`; `main#main-content` > hero, `section#projects`, `section#about`; `footer`. Headings: `h1` hero, `h2` sections, `h3` projects.
 
 ## Header
 - Not sticky, with a bottom `border`.
 - Wordmark: link to `/`, `font-mono text-sm text-text-primary`, accessible name "petrachuk.dev home".
 - Nav, `aria-label` "Main navigation": Projects (`/#projects`), About (`/#about`), petrachuk.com (`https://petrachuk.com/en/`). `font-mono text-sm text-text-secondary`, hover `accent`. No active state.
-- From 640: one row, height 64, gap 32. Below 640: two rows (wordmark, nav), gap 24. No menu button.
+- From 640: one row, height 64, gap 32. Below 640: two rows (wordmark, nav) without a gap, 24 between the links. No menu button.
 
 ## Hero
 - Left-aligned. Padding 64 top and bottom; from 1024: 96 top, 64 bottom.
@@ -33,12 +34,12 @@ The owner approved this design and the page copy on 2026-12-22. Sizes are in px,
 
 ## Project cards
 - Status and type: `<dl>` with the labels "status" and "type", `font-mono text-xs`, columns `6ch 1fr`, gaps 4/12. Labels `text-secondary`, values `text-primary`, the same for every status.
-- Tags: `TagPill` in `<ul aria-label="Technologies">`, gap 8.
+- Tags: `TagPill` in `<ul aria-label="Technologies">`, gap 8, without font ligatures ("C++").
 - Flagship card (`flagship: true`): an `<article>` above the grid, `bg-bg-elevated`, `border`, radius 8, padding 24, from 768: 32.
   - Icon 96, text 24 below it. From 768: icon 160 on the left, gap 40.
   - `h3` `text-xl font-semibold`; status and type 12 below; description 16 below (`text-base text-text-secondary`, max 60ch); tags 16 below; ghost button 24 below.
 - Ordinary card: `<li>`, a column of the full row height, the same surface, padding 24.
-  - `h3` `text-lg font-semibold`; status and type 12 below; description 12 below (`text-sm text-text-secondary`); tags at the bottom, at least 16 below; link 16 below.
+  - `h3` `text-lg font-semibold`; status and type 12 below; description 12 below (`text-sm text-text-secondary`, max 60ch); tags at the bottom, at least 16 below; link 16 below.
   - Link: `font-mono text-sm text-accent` with an arrow icon of 14, `aria-hidden`.
 - Link text comes from `url`: "{title} on GitHub" for `github.com`, otherwise "Open {hostname}". A card without `url` has no link and no hover state.
 - The whole card is clickable through its only link (`before:absolute before:inset-0`).
@@ -73,7 +74,7 @@ Gap 24; the flagship card stands 24 above the grid. The CSS uses `:nth-child` on
 
 ## About, footer, other pages
 - About: `text-base text-text-secondary`, max 60ch, paragraph gap 16. Text links: `accent`, underlined, no underline on hover.
-- Footer: top `border`, padding 32, `text-sm text-text-secondary`. Nav, `aria-label` "Footer navigation": petrachuk.com, GitHub, Contact, Privacy, and the button "Cookie settings". Gap 24, wrap. Copyright on the right from 640, below the links under 640.
+- Footer: top `border`, padding 32, `text-sm text-text-secondary`. Nav, `aria-label` "Footer navigation": petrachuk.com, GitHub, Contact, Privacy, and the button "Cookie settings". Gap 24 between the links, wrap without a row gap. Copyright on the right from 768, below the links under 768.
 - `/privacy/`: the same header and footer; `h1` `text-2xl`; `h2` `text-lg font-semibold`, 32 above, 12 below; text as in About, max 65ch; padding 64, from 1024: 96 top.
 - 404: the same header and footer; `main` padding 96; "404" in `font-mono text-sm text-accent`, then the `h1`, the text 16 below, buttons 32 below: "Go to the homepage" (primary, `/`), "View projects" (ghost, `/#projects`).
 
@@ -82,7 +83,7 @@ Gap 24; the flagship card stands 24 above the grid. The CSS uses `:nth-child` on
 - `bg-bg-elevated`, top `border`, padding 12 plus the safe area. No backdrop, shadow, or animation.
 - Text `text-sm text-text-secondary`. Buttons "Allow" and "Decline": both ghost, equal width, at least 44 high, gap 12. Below 768 in one row under the text; from 768 on the right, each at least 120 wide, and they do not shrink.
 - No close button. Scrolling is not consent.
-- "Cookie settings" opens the notice again, states the current choice, and moves the focus to "Allow". After the choice, the focus returns to "Cookie settings".
+- "Cookie settings" opens the notice again, states the current choice ("Your current choice: Allow." or "Your current choice: Decline."), and moves the focus to "Allow". After the choice, the focus returns to "Cookie settings".
 - Scroll padding while the notice shows: bottom 160, from 768: 96.
 
 ## Images
@@ -119,7 +120,7 @@ The owner approved the page and its requirements on 2026-12-22; the final wordin
 > # Privacy policy
 > Last updated: December 22, 2026
 >
-> I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a question about your data, write to me at [alex@petrachuk.com](mailto:alex@petrachuk.com).
+> I am Alexei Petrachuk, and I own and run petrachuk.dev. If you have a question about your data, write to me at (contact address: the owner has not confirmed it yet, see `TASK.md`).
 >
 > ## Analytics
 > If you allow it, I use Yandex Metrika, a web analytics service, to see how many people visit this site and where they come from. It starts only after you click "Allow". If you click "Decline" or make no choice, it does not load.

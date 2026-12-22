@@ -1,0 +1,21 @@
+---
+export interface Props {
+  /** For example "01". The component adds the dot. */
+  number: string;
+  heading: string;
+  id: string;
+}
+
+const { number, heading, id } = Astro.props;
+---
+
+<h2
+  id={id}
+  class="text-text-primary flex items-center gap-4 text-xl font-semibold"
+>
+  <span class="text-accent font-mono text-base" aria-hidden="true"
+    >{number}.</span
+  >
+  {heading}
+  <span class="bg-border h-px flex-1" aria-hidden="true"></span>
+</h2>

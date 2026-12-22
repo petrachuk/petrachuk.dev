@@ -1,0 +1,45 @@
+---
+import { COUNTER_ID } from "@/data/analytics";
+import { CONTACT_EMAIL, LINKS } from "@/data/links";
+import { AUTHOR_NAME } from "@/data/seo";
+
+const nav = [
+  { href: LINKS.personalSite, label: "petrachuk.com" },
+  { href: LINKS.github, label: "GitHub" },
+  { href: `mailto:${CONTACT_EMAIL}`, label: "Contact" },
+  { href: "/privacy/", label: "Privacy" },
+];
+
+const linkClasses =
+  "inline-flex min-h-11 items-center transition-colors duration-200 ease-out-quart hover:text-accent active:text-accent";
+---
+
+<footer class="border-border text-text-secondary border-t py-8 text-sm">
+  <div
+    class="container-page flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+  >
+    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6">
+      {
+        nav.map(({ href, label }) => (
+          <a href={href} class={linkClasses}>
+            {label}
+          </a>
+        ))
+      }
+      {
+        COUNTER_ID !== null && (
+          // The consent script shows the button: without JavaScript it cannot work.
+          <button
+            type="button"
+            data-consent-settings
+            class:list={[linkClasses, "cursor-pointer"]}
+            hidden
+          >
+            Cookie settings
+          </button>
+        )
+      }
+    </nav>
+    <p class="shrink-0">© 2026 {AUTHOR_NAME}</p>
+  </div>
+</footer>

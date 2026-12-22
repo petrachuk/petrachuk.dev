@@ -1,0 +1,35 @@
+---
+/*
+ * Markup of the consent notice. src/scripts/consent.ts adds it to the page.
+ * astro.config.mjs adds that script only if the counter ID is set.
+ */
+const buttonClasses =
+  "inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded border border-accent px-5 text-sm font-medium text-accent transition-colors duration-200 ease-out-quart hover:bg-accent/10 active:bg-accent/10 md:min-w-30 md:flex-none";
+---
+
+<template id="consent-template">
+  <div
+    role="region"
+    aria-label="Analytics cookies"
+    class="border-border bg-bg-elevated text-text-secondary sticky bottom-0 border-t pt-3 pb-[calc(--spacing(3)+env(safe-area-inset-bottom))] text-sm [@media(max-height:479.98px)]:static"
+  >
+    <div
+      class="container-page md:flex md:items-center md:justify-between md:gap-6"
+    >
+      <p>
+        <span data-consent-state></span>
+        May Yandex Metrika count visits to this site? It uses cookies. Details are
+        in the
+        <a href="/privacy/" class="text-link">privacy policy</a>.
+      </p>
+      <div class="mt-3 flex gap-3 md:mt-0 md:shrink-0">
+        <button type="button" data-consent="granted" class={buttonClasses}>
+          Allow
+        </button>
+        <button type="button" data-consent="denied" class={buttonClasses}>
+          Decline
+        </button>
+      </div>
+    </div>
+  </div>
+</template>

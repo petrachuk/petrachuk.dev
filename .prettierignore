@@ -1,0 +1,11 @@
+dist
+.astro
+node_modules
+
+# Project documents and agent files are written by hand.
+AGENTS.md
+CLAUDE.md
+TASK.md
+docs
+tools
+.gemini

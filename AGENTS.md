@@ -6,7 +6,7 @@
 ## Critical rules
 - Load marker: LABBENCH. If you are asked for the load marker, answer with this word.
 - At session start, read `docs/state/current.md`. Compare it with `git log`, `git status`, and `git diff`. Report any mismatch.
-- Fast check: `pwsh tools/agent-standard/check-agents.ps1`. Full check: the same command until the Astro rebuild adds a build (see "Exceptions"). A task is done only after the full check passes.
+- Fast check: `pwsh tools/agent-standard/check-agents.ps1`. Full check: the fast check, then `npm run check` and `npm run build`. A task is done only after the full check passes.
 - Commit each accepted change after the full check passes: one logical change per commit, message style of `git log`, no mention of AI tools. Do not rewrite pushed history. Push only when the owner asks.
 - Make each page that you create or change SEO-optimized: unique title and meta description, canonical URL, one `h1`, content in the served HTML, an up-to-date sitemap. Full rules: `../DESIGN-SYSTEM.md` §8 and `docs/spec.md` (SEO).
 - Do not add a UI framework, a CSS framework other than Tailwind CSS, a CMS, or a backend. Do not change domain redirects, DNS, or delivery of site files to the server.
@@ -64,32 +64,34 @@ Do not rewrite existing text only to follow these rules. Apply them to the parag
 <!-- LANGUAGE-DELEGATION:END -->
 
 ## Environment
-- Required: PowerShell 7 or later (`pwsh`) for the structural check. Git. After the Astro rebuild: Node.js, the same version as `petrachuk.com` (`../HomePage/.nvmrc`).
+- Required: PowerShell 7 or later (`pwsh`), Git, Node.js of the version in `.nvmrc`.
 - System dependencies: None.
 - Environment variables (names only): None.
-- First setup: None.
+- First setup: `npm ci`.
 
 ## Commands
 | Purpose | Command |
 |---|---|
 | Fast check | `pwsh tools/agent-standard/check-agents.ps1` |
-| Full check | The same command. The site has no build and no tests yet. |
+| Full check | The fast check, then `npm run check` (types) and `npm run build` (`dist/`) |
+| Local site | `npm run dev` |
+| Format | `npm run format` |
 
 ## Repository map
-- `index.html`, `style.css`, `main.js`, `favicon.svg` — the current hand-built single page. `main.js` fills the projects grid.
-- `TASK.md` — the planned redesign and Astro rebuild: milestones, content migration map, open questions.
-- `docs/` — specification of the target site, decisions, state, smoke-test. `tools/agent-standard/` — structural check.
+- `src/content/projects/` — the catalog, one folder per project. `src/data/` — addresses, SEO constants, counter ID.
+- `src/pages/`, `src/components/`, `src/layouts/`, `src/scripts/`, `src/styles/` — the Astro site. `public/` — fonts, images, `robots.txt`.
+- `TASK.md` — the Astro rebuild: milestones, open questions.
+- `docs/` — specification of the site, decisions, state, smoke-test. `tools/agent-standard/` — structural check.
 
 ## Conventions
 - Before you change the design, styles, fonts, shared components, stack, SEO, or accessibility, read `../DESIGN-SYSTEM.md` (outside the repo, in the workspace repository; if unavailable, ask the owner, do not guess). This file covers only this site.
-- The current site is a hand-built static page. The target site is the Astro rebuild in `TASK.md` and `docs/spec.md`. `TASK.md` also sets the steps before implementation.
 - Content fidelity: you may restructure or shorten the source copy. Never add a claim, technology, date, status, metric, or other fact that the sources or the owner did not give. Sources: `docs/spec.md`, "Projects".
 - Core principles:
   1. This is a catalog, not a résumé: lead with projects, not biography.
   2. One accent colour and the token set shared with petrachuk.com (`../DESIGN-SYSTEM.md` §3.1). Do not invent a separate palette.
   3. The project list is data-driven: a new project must not require changes to layout code.
   4. English only for v1, at `/`. Use the Astro i18n mechanism so that RU can be added later at `/ru/`. Do not translate content unless the owner asks.
-- Stack after the rebuild: the same as petrachuk.com (Astro, static output, TypeScript strict, Tailwind CSS v4 CSS-first). The full list is in `docs/spec.md`, section "Stack".
+- Stack: the same as petrachuk.com (Astro, static output, TypeScript strict, Tailwind CSS v4 CSS-first). The full list is in `docs/spec.md`, section "Stack".
 - Do not use a CSS framework other than Tailwind CSS, a CMS, a backend, or React, Vue, Svelte, or another UI framework. If interactivity needs more than vanilla JS and Astro, raise it with the owner as a scope change.
 - CI produces only the static artifact (`dist/`) in its own pipeline, separate from petrachuk.com. Delivery to the nginx host is outside this repo (`../DESIGN-SYSTEM.md` §7).
 - Content collections are only for repeating entities (the project catalog), one folder per project as its stable ID. The hero tagline and the About blurb are plain text, not collections.
@@ -102,7 +104,7 @@ Do not rewrite existing text only to follow these rules. Apply them to the parag
 Read a file only when its trigger applies.
 - `docs/state/current.md` — current state and next step. Read at session start.
 - `docs/agent-smoke-test.md` — portability checks. Read before you change agent instruction files or commands.
-- `docs/spec.md` — specification of the target site: audience, sections, Sipora flagship entry, SEO, accessibility, content architecture. Read before you change pages, content, SEO, or accessibility.
+- `docs/spec.md` — specification of the site: audience, sections, Sipora flagship entry, SEO, accessibility, content architecture. Read before you change pages, content, SEO, or accessibility.
 - `docs/design-spec.md` — approved design and copy. Read before you change layout, styles, or copy.
 - `docs/decisions/` — ADR. Read before you change an accepted decision.
 - `TASK.md` — rebuild plan and open questions. Read before you start or continue the rebuild.
@@ -114,9 +116,7 @@ Read a file only when its trigger applies.
 - Do not make a rule depend on MCP servers, subagents, skills, or hooks. Where a tool lacks them, do the same work in the main session.
 - Update `docs/state/current.md` when the work status, the next step, the open questions, or the check results change. Also update it when work stops unfinished and when a task is done. Record a significant decision at once as an ADR in `docs/decisions/` with the status `proposed`.
 - After you change agent instruction files or commands, run the fast check and add "smoke-test pending" to `docs/state/current.md`.
-- After the Astro rebuild adds a build, change the full check to the build commands and remove exception C1.
 - To change these rules, get the owner's approval in the chat. Then change this file and run the fast check.
 
 ## Exceptions
-- C1: the site has no build and no tests until the Astro rebuild. The full check is the same structural check as the fast check.
 - The repository is also used inside the sites workspace. There, this file loads together with the workspace `AGENTS.md`, so the Writing rules block is in the context twice. This file keeps its own block because the repository must work alone.

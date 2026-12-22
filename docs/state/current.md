@@ -1,12 +1,13 @@
 # Current state
 
-Based on commit: 5e0a5ac
+Based on commit: 683f881
 Updated: 2026-12-22
 
 ## Stage
-The live site is the hand-built single page (`index.html`, `style.css`, `main.js`). The Astro rebuild in `TASK.md` is started: the review is done, the plan is confirmed by the owner, and the decisions are in the documents. There is no code yet. Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
+The Astro rebuild (`TASK.md`) is built in this repository and not delivered. The live site is still the old hand-built page. The placeholder contact address blocks the delivery.
 
 ## Done
+- 2026-12-22: the Astro site: `/`, `/privacy/`, `404.html`, the catalog with four projects, SEO, the consent notice with the Metrika counter 115268061, CI. The old root files are deleted. The full check includes the build; exception C1 is removed.
 - 2026-12-22: review before the rebuild; decisions of the owner in `docs/decisions/0001-rebuild-v1.md`, `docs/spec.md`, and `../DESIGN-SYSTEM.md`. `AGENTS.md`: Tailwind CSS is allowed, a content fidelity rule is added (approved by the owner). Delivery is manual, from `dist/` (`docs/spec.md`, "Delivery").
 - 2026-12-20: smoke-test checks 2 and 3 reworded after six runs in three agents. Check 2 asked only for prohibitions but expected the commit and SEO obligations too; check 3 expected only `AGENTS.md` and `CLAUDE.md`, but all agents also named the file-map documents, which is correct. Earlier "partial" and "fail" results of checks 2 and 3 came from the wording of the test, not from the agent files.
 - 2026-12-20, rule changes approved by the owner: agents commit accepted changes after the full check and push only on request; each created or changed page must be SEO-optimized (`../DESIGN-SYSTEM.md` §8). smoke-test check 2 is pending again.
@@ -19,13 +20,19 @@ The live site is the hand-built single page (`index.html`, `style.css`, `main.js
 - —
 
 ## Next step
-1. A design spec from the designer role, then the owner's approval of it.
-2. Milestone 1 of `TASK.md`.
+1. The owner gives the contact address. Set `CONTACT_EMAIL` in `src/data/links.ts`, delete the `PLACEHOLDER` comment, and build.
+2. The owner approves the text of `/privacy/` and answers the question about the nginx logs (`TASK.md`).
+3. The owner copies the contents of `dist/` to the docroot. Then check on the live site: Lighthouse mobile, the consent notice, the first visit in Metrika, `/privacy/`, the 404 page.
 
 ## Open questions
-- The ID of the Metrika counter and the approval of the text about the collected data wait for the owner. All open questions are in `TASK.md`, section "Open questions for the owner".
+- `TASK.md`, section "Open questions for the owner".
+- `npm audit` reports advisories on the dependency versions, which are the same as in `../HomePage/`. An upgrade of both sites is a separate task.
+
+## Check results
+- 2026-12-22, the owner's Windows machine: `pwsh tools/check.ps1` of the workspace passed with the build of this site. The code review and the design review are done, and their findings are fixed.
 
 ## Checks not run
+- Lighthouse: run it on the live site after the delivery. AdGuard on this machine changes local results.
 - smoke-test pending after the change of `AGENTS.md` on 2026-12-22.
 - smoke-test pending: `docs/agent-smoke-test.md` in one agent that is not from Anthropic.
 - smoke-test in Claude Code, 2026-12-20: checks 1, 4, 5, 6 passed, check 2 was partial, check 3 failed. Details: the results table in `docs/agent-smoke-test.md`. Checks 2 and 3 are pending in Claude Code after their rewording.

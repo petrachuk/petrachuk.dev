@@ -1,6 +1,6 @@
 # petrachuk.dev — site specification
 
-This document is the product and page specification of petrachuk.dev. It describes the target site after the rebuild in `TASK.md`. It was moved here from `AGENTS.md` without changes to its meaning on 2026-12-19. Core principles, the deployment boundary, and the decision rules are in `AGENTS.md`, section "Conventions". Paths in this document are relative to the repository root.
+This document is the product and page specification of petrachuk.dev. It was moved here from `AGENTS.md` without changes to its meaning on 2026-12-19. Core principles, the deployment boundary, and the decision rules are in `AGENTS.md`, section "Conventions". Paths in this document are relative to the repository root.
 
 ## Project
 
@@ -8,9 +8,7 @@ petrachuk.dev
 
 Developer "lab" site for Alexei Petrachuk — a catalog of side projects and
 engineering experiments, and the hand-off point from `petrachuk.com` for
-anyone who wants to go deeper technically. Currently a small hand-built
-single page (`index.html`, `style.css`, `main.js`); this is a full redesign
-and rebuild.
+anyone who wants to go deeper technically. It is a static Astro site.
 
 **Read `../DESIGN-SYSTEM.md` first.** (outside the repo, in the workspace repository; if unavailable, ask the owner, do not guess.) It defines the shared visual language
 across the whole Petrachuk web ecosystem. This file only covers what's
@@ -155,10 +153,9 @@ link to it.
 - Names: the author is "Alexei Petrachuk", and the site name (`og:site_name`,
   `WebSite`) is "petrachuk.dev". "Alex Petrachuk" and "Petrachuk Labs" are not
   used.
-- Meta title/description, Open Graph, Twitter Card tags (current
-  `index.html` already has a reasonable baseline — carry forward and refine,
-  don't regress). Use one static OG image, 1200×630; no dynamic per-page OG
-  generation. The image does not exist yet.
+- Meta title/description, Open Graph, Twitter Card tags on
+  each indexable page. Use one static OG image, 1200×630; no dynamic per-page OG
+  generation.
 - `canonical`: `https://petrachuk.dev/` and `https://petrachuk.dev/privacy/`.
 - JSON-LD: `WebSite` with the author (`Person`, `url`
   `https://petrachuk.com/en/`), and `SoftwareApplication` for Sipora on the home
@@ -178,15 +175,15 @@ link to it.
     `docs/design-spec.md`).
   - Metrika can set cookies on `.petrachuk.dev`. Both sites then share them, and
     "Decline" on one site also deletes the cookies of the other.
-  - The counter ID is one constant. While it is not set, the site shows no
-    notice and no "Cookie settings" button. Do not deliver the site before the
-    ID is set: the text of `/privacy/` describes the notice.
+  - The counter ID is `COUNTER_ID` in `src/data/analytics.ts`. If it is `null`,
+    the build has no notice, no "Cookie settings" button, and no analytics
+    script. The text of `/privacy/` describes the notice, so do not deliver the
+    site in this state.
 
 ## Accessibility requirements
 
-See `../DESIGN-SYSTEM.md` §9. Current markup already uses reasonable
-landmarks (`header[role=banner]`, `main`, `footer[role=contentinfo]`,
-`nav[aria-label]`) — preserve that discipline through the rebuild.
+See `../DESIGN-SYSTEM.md` §9. Keep the landmarks `header`, `main`,
+`footer`, and `nav[aria-label]`.
 
 ## Content architecture
 
@@ -210,7 +207,10 @@ collection.
 
   Frontmatter: `locale`, `title`, `status`, `type`, `tags`, `url` (optional),
   `flagship` (boolean, true for Sipora), `order` (number, position in the
-  grid). The description is the body of the file. The Zod schema of the
+  grid), `image` (optional, shown only on the flagship card), `imageAlt`
+  (required with `image`), `application` (optional: category, operating system,
+  and price for the `SoftwareApplication` JSON-LD). The build fails if there is
+  not exactly one flagship entry. The description is the body of the file. The Zod schema of the
   collection checks the fields.
 
 The tree shows the shape. The list of entries is in "Projects" above.
@@ -219,16 +219,15 @@ No hardcoded repeated markup for project cards.
 
 ## Delivery
 
-After the rebuild, deliver the contents of `dist/`, not the repository root.
+Deliver the contents of `dist/`, not the repository root.
 
 - The owner copies the files to the docroot on the server by hand. The server
   takes nothing from the repository, so a push does not change the live site
   (owner, 2026-12-22).
 - `dist/` is the output of `npm run build`. Source files, `docs/`, and
   `node_modules/` do not belong in the docroot.
-- Until the rebuild is finished, the site consists of `index.html`, `style.css`,
-  `main.js`, and `favicon.svg` in the repository root. After the first delivery
-  of `dist/`, `style.css` and `main.js` in the docroot are not used any more.
+- After the first delivery of `dist/`, `style.css` and `main.js` of the old
+  site in the docroot are not used any more.
 
 ## Output expectations
 

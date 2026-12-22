@@ -1,0 +1,169 @@
+/* Scan only src/: words in docs, scripts and CI files must not become utilities. */
+@import "tailwindcss" source("../");
+
+/*
+ * Dark theme only (../DESIGN-SYSTEM.md §3.1).
+ * The @theme block is a copy of HomePage/src/styles/global.css. Change both together.
+ */
+@theme {
+  /* --- color --- */
+  --color-bg: #0a0e14;
+  --color-bg-elevated: #10151d;
+  --color-text-primary: #e6e9ef;
+  --color-text-secondary: #8b93a7;
+  --color-border: #1e2530;
+
+  /*
+   * Accent — finalized after a side-by-side pick against three tints in the
+   * current site's existing cyan/sky family (css/site.css:97 anchored
+   * `#5ECAED` as candidate A). #64D9F1 (candidate B) was chosen — ~11.7:1
+   * contrast against --color-bg, ~11.1:1 against --color-bg-elevated, both
+   * comfortably clear of WCAG AA. Recorded in DESIGN-SYSTEM.md §3.1.
+   */
+  --color-accent: #64d9f1;
+
+  /*
+   * Type families — Inter chosen over IBM Plex Sans after a side-by-side
+   * EN/RU comparison. Both candidates ship genuine native Cyrillic (not a
+   * synthetic/faux fallback), so this was a design pick, not a coverage
+   * one — recorded in DESIGN-SYSTEM.md §3.2. JetBrains Mono was never in
+   * contention (the named, uncontested monospace pick).
+   */
+  --font-sans: "InterVariable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrainsMonoVariable", ui-monospace, "Cascadia Code", monospace;
+
+  /* --- type scale (6 steps, generous line-height for +10-15% RU length) --- */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.2;
+
+  /* --- spacing: Tailwind v4 default base unit, kept explicit --- */
+  --spacing: 0.25rem;
+
+  /* --- motion --- */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Latin subsets only (docs/spec.md, "SEO requirements"). */
+@font-face {
+  font-family: "InterVariable";
+  src: url("/fonts/inter/InterVariable-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrainsMonoVariable";
+  src: url("/fonts/jetbrains-mono/JetBrainsMonoVariable-latin.woff2")
+    format("woff2-variations");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* The consent script moves the focus here. `main` is not a control. */
+  main:focus-visible {
+    outline: none;
+  }
+
+  /* Keeps a focused element above the consent notice. */
+  html.has-consent-bar {
+    scroll-padding-bottom: 160px;
+  }
+
+  @media (min-width: 768px) {
+    html.has-consent-bar {
+      scroll-padding-bottom: 96px;
+    }
+  }
+}
+
+@layer components {
+  /* Page container: header, sections, footer, and the consent notice. */
+  .container-page {
+    width: 100%;
+    max-width: var(--container-6xl);
+    margin-inline: auto;
+    padding-inline: calc(var(--spacing) * 4);
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
+
+  /* Text link inside copy. */
+  .text-link {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+
+  .text-link:hover,
+  .text-link:active {
+    text-decoration-line: none;
+  }
+}
+
+/*
+ * Grid of the ordinary project cards (docs/design-spec.md, "Grid").
+ * Only :nth-child selectors, so a new project needs no layout change.
+ */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-grid > li:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .project-grid > li {
+    grid-column: span 2;
+  }
+
+  .project-grid > li:nth-last-child(2):nth-child(3n + 1),
+  .project-grid > li:nth-last-child(2):nth-child(3n + 1) ~ li,
+  .project-grid > li:nth-last-child(4):nth-child(3n + 1),
+  .project-grid > li:nth-last-child(4):nth-child(3n + 1) ~ li {
+    grid-column: span 3;
+  }
+
+  .project-grid > li:only-child {
+    grid-column: 1 / -1;
+  }
+}

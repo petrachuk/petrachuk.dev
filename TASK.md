@@ -6,10 +6,10 @@ Redesign and rebuild the developer lab site at petrachuk.dev.
 
 ## Context
 
-The current site is a small hand-built page (`index.html`, `style.css`,
-`main.js`) that already has decent structure (header nav, hero, projects
+Before the rebuild, the site was a small hand-built page (`index.html`,
+`style.css`, `main.js`; last present in commit `683f881`). It had a decent structure (header nav, hero, projects
 grid populated via `main.js`, about, footer) and reasonable baseline SEO
-metadata. It predates the shared design system defined for the rest of the
+metadata. It was older than the shared design system defined for the rest of the
 Petrachuk web ecosystem. This task brings it onto the same visual language
 as the redesigned `petrachuk.com` and expands it into the canonical full
 project catalog.
@@ -103,10 +103,9 @@ The entries, their sources, and the schema are in `docs/spec.md`, sections
    exist (see Open questions). The owner copies the contents of `dist/` to the
    docroot by hand (`docs/spec.md`, "Delivery").
 
-When the build exists, do this in the same change: add it to
-`../tools/check.ps1`, update the check commands in this `AGENTS.md` and in the
-workspace `AGENTS.md`, and remove exception C1 (approved by the owner on
-2026-12-22).
+State on 2026-12-22: milestones 1-4 are done. Of milestone 5, Lighthouse and the
+link check on the live site are open. Of milestone 6, the CI workflow is written
+and has not run on GitHub yet; the delivery is open.
 
 ---
 
@@ -118,11 +117,10 @@ workspace `AGENTS.md`, and remove exception C1 (approved by the owner on
   docroot path is not recorded; the build does not need it.
 - Resolved 2026-12-22: the projects and their statuses (`docs/spec.md`,
   "Projects").
-- The ID of the separate Yandex Metrika counter for petrachuk.dev. This blocks
-  the delivery of the site (`docs/spec.md`, "SEO requirements", Analytics).
+- Resolved 2026-12-22: the counter ID is 115268061 (`src/data/analytics.ts`).
 - Resolved 2026-12-22: the counter starts only after consent. Open: the owner
   approves the final text of `/privacy/` (`docs/design-spec.md`).
-- The contact address. Until the owner answers, the site uses
-  `alex@petrachuk.com`, as the current site does.
+- The contact address. This blocks the delivery: `CONTACT_EMAIL` in
+  `src/data/links.ts` is the placeholder `contact@example.com`.
 - Does nginx keep access logs with IP addresses, and for how long? If it does,
   `/privacy/` must say so.
