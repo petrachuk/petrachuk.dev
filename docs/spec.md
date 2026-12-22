@@ -69,7 +69,7 @@ Practices/SEO — same bar as `petrachuk.com`.
 
 ### `/` (Home)
 
-Single-page layout: a top header, then full-width sections. No sidebar and no
+The catalog is one page: a top header, then full-width sections. No sidebar and no
 scroll-spy. Keep the anchors `#projects` and `#about`. Sections in order:
 
 #### Header
@@ -140,6 +140,16 @@ keep or tighten).
 - Copyright line with the name "Alexei Petrachuk".
 - Colophon optional.
 
+### `/privacy/`
+
+The privacy policy for the analytics counter. The copy is in
+`docs/design-spec.md`, "Privacy page copy". The footer and the consent notice
+link to it.
+
+### 404
+
+`404.html`. The copy is in `docs/design-spec.md`.
+
 ## SEO requirements
 
 - Names: the author is "Alexei Petrachuk", and the site name (`og:site_name`,
@@ -149,10 +159,10 @@ keep or tighten).
   `index.html` already has a reasonable baseline — carry forward and refine,
   don't regress). Use one static OG image, 1200×630; no dynamic per-page OG
   generation. The image does not exist yet.
-- `canonical`: `https://petrachuk.dev/`.
+- `canonical`: `https://petrachuk.dev/` and `https://petrachuk.dev/privacy/`.
 - JSON-LD: `WebSite` with the author (`Person`, `url`
-  `https://petrachuk.com/en/`), and `SoftwareApplication` for Sipora. No
-  `BreadcrumbList`: the site has one page.
+  `https://petrachuk.com/en/`), and `SoftwareApplication` for Sipora on the home
+  page. `BreadcrumbList` on `/privacy/`.
 - Sitemap via `@astrojs/sitemap` (`sitemap-index.xml` and `sitemap-0.xml`),
   referenced from `robots.txt`. `lastmod` is a constant that is changed by hand
   with the content, not the build time.
@@ -164,11 +174,13 @@ keep or tighten).
   link map off.
   - The counter starts only after the visitor gives consent (owner, 2026-12-22),
     with a notice as on sipora.petrachuk.dev
-    (`../SiporaWebsite/docs/analytics-plan.md`, "Consent notice"). The notice
-    needs a text about the collected data that the owner approves.
+    (`../SiporaWebsite/docs/analytics-plan.md`, "Consent notice"; design:
+    `docs/design-spec.md`).
   - Metrika can set cookies on `.petrachuk.dev`. Both sites then share them, and
     "Decline" on one site also deletes the cookies of the other.
-  - Do not add the counter before the owner gives its ID.
+  - The counter ID is one constant. While it is not set, the site shows no
+    notice and no "Cookie settings" button. Do not deliver the site before the
+    ID is set: the text of `/privacy/` describes the notice.
 
 ## Accessibility requirements
 

@@ -103,6 +103,7 @@ Read a file only when its trigger applies.
 - `docs/state/current.md` — current state and next step. Read at session start.
 - `docs/agent-smoke-test.md` — portability checks. Read before you change agent instruction files or commands.
 - `docs/spec.md` — specification of the target site: audience, sections, Sipora flagship entry, SEO, accessibility, content architecture. Read before you change pages, content, SEO, or accessibility.
+- `docs/design-spec.md` — approved design and copy. Read before you change layout, styles, or copy.
 - `docs/decisions/` — ADR. Read before you change an accepted decision.
 - `TASK.md` — rebuild plan and open questions. Read before you start or continue the rebuild.
 

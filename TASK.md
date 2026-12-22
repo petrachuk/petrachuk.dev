@@ -26,8 +26,7 @@ The architecture review pass is done, and the owner confirmed the plan on
 2026-12-22. The decisions are in `docs/decisions/0001-rebuild-v1.md`,
 `docs/spec.md`, and `../DESIGN-SYSTEM.md`.
 
-Before you write code, get a design spec from the designer role and the owner's
-approval of this spec.
+The owner approved the design on 2026-12-22: `docs/design-spec.md`.
 
 ---
 
@@ -120,6 +119,10 @@ workspace `AGENTS.md`, and remove exception C1 (approved by the owner on
 - Resolved 2026-12-22: the projects and their statuses (`docs/spec.md`,
   "Projects").
 - The ID of the separate Yandex Metrika counter for petrachuk.dev. This blocks
-  only the counter.
+  the delivery of the site (`docs/spec.md`, "SEO requirements", Analytics).
 - Resolved 2026-12-22: the counter starts only after consent. Open: the owner
-  approves the text about the collected data.
+  approves the final text of `/privacy/` (`docs/design-spec.md`).
+- The contact address. Until the owner answers, the site uses
+  `alex@petrachuk.com`, as the current site does.
+- Does nginx keep access logs with IP addresses, and for how long? If it does,
+  `/privacy/` must say so.
