@@ -109,9 +109,8 @@ Entries and sources:
 | AuthCore | Paused | Backend Service | As in `../HomePage/src/content/projects/authcore/en.md` | The same file | `https://github.com/petrachuk/AuthCore` |
 
 The table gives the order of the entries. The owner chose the projects on
-2026-12-22; bodumo-android is not in the catalog. The types of PresenceMonitor
-and AuthCore and the status word of PresenceMonitor are proposals of the tech
-lead: the owner said that it is not abandoned and that more work is planned.
+2026-12-22; bodumo-android is not in the catalog. The owner
+confirmed the statuses and the types on the same day.
 
 - The text about Sipora follows the English content rules of
   `../SiporaWebsite/docs/spec.md`: no medical, safety, legal compliance, or
@@ -163,7 +162,7 @@ keep or tighten).
 - Analytics: Yandex Metrika with a separate counter (owner, 2026-12-22). It
   starts after the `load` event, with Session Replay, the click map, and the
   link map off.
-  - Proposal, not confirmed by the owner: the counter starts only after consent,
+  - The counter starts only after the visitor gives consent (owner, 2026-12-22),
     with a notice as on sipora.petrachuk.dev
     (`../SiporaWebsite/docs/analytics-plan.md`, "Consent notice"). The notice
     needs a text about the collected data that the owner approves.

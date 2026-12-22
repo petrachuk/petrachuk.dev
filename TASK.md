@@ -121,5 +121,5 @@ workspace `AGENTS.md`, and remove exception C1 (approved by the owner on
   "Projects").
 - The ID of the separate Yandex Metrika counter for petrachuk.dev. This blocks
   only the counter.
-- Does the counter start only after consent, as on sipora.petrachuk.dev
-  (recommended)? If yes, the owner approves the text about the collected data.
+- Resolved 2026-12-22: the counter starts only after consent. Open: the owner
+  approves the text about the collected data.

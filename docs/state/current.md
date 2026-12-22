@@ -23,7 +23,7 @@ The live site is the hand-built single page (`index.html`, `style.css`, `main.js
 2. Milestone 1 of `TASK.md`.
 
 ## Open questions
-- The ID of the Metrika counter and the form of consent wait for the owner. All open questions are in `TASK.md`, section "Open questions for the owner".
+- The ID of the Metrika counter and the approval of the text about the collected data wait for the owner. All open questions are in `TASK.md`, section "Open questions for the owner".
 
 ## Checks not run
 - smoke-test pending after the change of `AGENTS.md` on 2026-12-22.
